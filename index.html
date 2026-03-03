@@ -27,6 +27,11 @@
           <span id="connectLabel">Connect</span>
         </button>
 
+        <button class="btn btn-danger" id="clearDbBtn" type="button" aria-label="Clear database">
+          <span class="btn-icon" aria-hidden="true">🗑</span>
+          <span>Clear DB</span>
+        </button>
+
         <button class="btn" id="modeBtn" type="button" aria-label="Toggle mode">
           <span class="btn-icon" aria-hidden="true">◐</span>
           <span id="modeLabel">Dark Ops</span>
@@ -134,6 +139,26 @@
           </div>
         </div>
       </section>
+      <section class="card history-section">
+        <div class="card-head">
+          <h3>Stored History <span class="db-count">(<span id="historyCount">0</span> records)</span></h3>
+          <div class="hint">Persisted in IndexedDB — survives page reload</div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Raw</th>
+                <th>Percent</th>
+                <th>Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="historyTbody"></tbody>
+          </table>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -141,6 +166,6 @@
       <span class="muted">Modes: Black+Green (Ops) / White+Green (Reports)</span>
     </footer>
 
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

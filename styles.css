@@ -197,6 +197,22 @@ body{
 .overview-item .label{color:var(--muted); font-size:12px}
 .overview-item .value{font-weight:950; margin-top:6px}
 
+.btn-danger{
+  background:linear-gradient(135deg, rgba(255,77,77,.18), rgba(255,77,77,.06));
+  border-color:rgba(255,77,77,.35);
+}
+.btn-danger:hover{filter:brightness(1.12)}
+
+.history-section{margin-top:14px}
+.db-count{font-weight:400; color:var(--muted); font-size:13px}
+
+.muted-cell{
+  text-align:center;
+  color:var(--muted);
+  padding:18px 12px;
+  font-size:13px;
+}
+
 .footer{
   max-width:1200px; margin:0 auto;
   padding:0 20px 22px;

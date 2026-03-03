@@ -1,3 +1,5 @@
+import { saveTelemetryRow, saveEvent, loadAllTelemetry, clearDB } from "./db.js";
+
 const $ = (sel) => document.querySelector(sel);
 
 const state = {
@@ -64,6 +66,7 @@ function setTag(idTag, text) {
 function pushRow(row) {
   state.rows.unshift(row);
   state.rows = state.rows.slice(0, 6);
+  saveTelemetryRow({ ...row }).catch(() => {});
 }
 
 function renderTable() {
@@ -158,6 +161,7 @@ function renderTelemetry(msg) {
   });
 
   renderTable();
+  refreshHistory();
 }
 
 function addEvent(evt) {
@@ -172,6 +176,42 @@ function addEvent(evt) {
   ul.prepend(li);
 
   while (ul.children.length > 8) ul.removeChild(ul.lastChild);
+
+  saveEvent({ module: evt.module, message: evt.message, time: nowTime() }).catch(() => {});
+}
+
+function renderHistoryTable(rows) {
+  const tb = $("#historyTbody");
+  if (!tb) return;
+  if (!rows.length) {
+    tb.innerHTML = `<tr><td colspan="5" class="muted-cell">No stored readings yet.</td></tr>`;
+    return;
+  }
+  tb.innerHTML = [...rows]
+    .reverse()
+    .map(
+      (r) => `
+      <tr>
+        <td>${r.module}</td>
+        <td>${r.raw}</td>
+        <td><strong>${r.pct}%</strong></td>
+        <td><span class="badge ${r.badgeCls}">${r.badgeLabel}</span></td>
+        <td>${r.time}</td>
+      </tr>`
+    )
+    .join("");
+  $("#historyCount").textContent = rows.length;
+}
+
+async function refreshHistory() {
+  const rows = await loadAllTelemetry();
+  renderHistoryTable(rows);
+}
+
+async function handleClearDB() {
+  if (!confirm("Clear all stored database records?")) return;
+  await clearDB();
+  refreshHistory();
 }
 
 function supportsWebSerial() {
@@ -236,7 +276,9 @@ async function connectSerial() {
 function bindUI() {
   $("#modeBtn").addEventListener("click", toggleTheme);
   $("#connectBtn").addEventListener("click", connectSerial);
+  $("#clearDbBtn").addEventListener("click", handleClearDB);
 }
 
 seedTheme();
 bindUI();
+refreshHistory();
