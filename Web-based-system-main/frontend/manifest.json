@@ -1,0 +1,27 @@
+{
+  "name": "FarmWatch",
+  "short_name": "FarmWatch",
+  "description": "Smart Farming Intelligence Platform",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#060d08",
+  "theme_color": "#2eea7a",
+  "shortcuts": [
+    {
+      "name": "Open Dashboard",
+      "url": "./app.html"
+    },
+    {
+      "name": "View Features",
+      "url": "./features.html"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/2eea7a/060d08?text=FW",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
